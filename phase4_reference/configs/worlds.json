@@ -1,0 +1,26 @@
+{
+  "methodology_version": "ACOS-PH4-CF-1.0",
+  "status": "ASSUMPTION_BASED_COUNTERFACTUAL_SIMULATION_NOT_OBSERVED_OUTCOME",
+  "horizon": "One synthetic selling period with historical visits, conversion and inventory held fixed before intervention",
+  "policy_independent_of_outcome": true,
+  "notes": [
+    "Scenario response parameters are fixed before observing benchmark outcomes; no MOCRA confidence, risk or priority enters the evaluator.",
+    "Demand response is unobserved and assumed, not estimated causally from ACOS-SCDB.",
+    "Uncoordinated price actions are executable only after explicit deterministic last-writer-wins interpretation; raw policy remains structurally inconsistent.",
+    "PROTECT_STOCK and MAINTAIN_STOCK have zero modeled incremental economic effect, because their operational steps are unspecified.",
+    "CLEAR_STOCK is zero-effect unless a hypothetical secondary clearance channel is explicitly enabled.",
+    "Inventory availability is a hard cap on units sold across retail and any clearance channel.",
+    "The synthetic historical 'profit_inr' is not used as a post-decision outcome, and is not equated with this simulator's contribution margin."
+  ],
+  "worlds": [
+    {"name":"conservative","price_elasticity":0.60,"marketing_spend_elasticity":0.15,"clearance_fraction":0.0,"holding_rate":0.003,"unmet_unit_penalty_inr":3.0},
+    {"name":"central","price_elasticity":1.20,"marketing_spend_elasticity":0.35,"clearance_fraction":0.0,"holding_rate":0.003,"unmet_unit_penalty_inr":3.0},
+    {"name":"responsive","price_elasticity":2.00,"marketing_spend_elasticity":0.60,"clearance_fraction":0.0,"holding_rate":0.003,"unmet_unit_penalty_inr":3.0},
+    {"name":"central_clearance","price_elasticity":1.20,"marketing_spend_elasticity":0.35,"clearance_fraction":0.35,"holding_rate":0.003,"unmet_unit_penalty_inr":3.0},
+    {"name":"central_high_carry","price_elasticity":1.20,"marketing_spend_elasticity":0.35,"clearance_fraction":0.35,"holding_rate":0.020,"unmet_unit_penalty_inr":3.0},
+    {"name":"service_priority","price_elasticity":0.80,"marketing_spend_elasticity":0.30,"clearance_fraction":0.20,"holding_rate":0.003,"unmet_unit_penalty_inr":20.0}
+  ],
+  "secondary_clearance": {"salvage_price_formula":"unit_cost + 0.25 * max(realized_selling_price - unit_cost, 0)","sales_fraction_of_residual_stock":"clearance_fraction * CLEAR_STOCK(value_percent)"},
+  "perturbation": {"deterministic_record_id_based":true,"price_elasticity_multiplier_range":[0.85,1.15],"marketing_elasticity_multiplier_range":[0.85,1.15]},
+  "statistical_intervals": {"method":"paired bootstrap over synthetic record IDs", "replicates":2000,"seed":20260817,"scope":"conditional sampling uncertainty only; does not represent simulator/model error"}
+}
